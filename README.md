@@ -1,6 +1,6 @@
 # React Web Boilerplate
 
-A minimal frontend starter built with React, TypeScript, Vite, and Tailwind CSS v4.
+A minimal frontend starter built with React, TypeScript, Vite, Tailwind CSS v4, and React Router.
 
 ## Requirements
 
@@ -27,11 +27,20 @@ npm run dev
 ## Structure
 
 - `src/main.tsx`: Application entry point
-- `src/App.tsx`: Main application component
+- `src/App.tsx`: Route definitions
+- `src/layouts/MainLayout.tsx`: Shared navigation and page layout
 - `src/components/`: Reusable UI components
 - `src/hooks/`: Custom React hooks
 - `src/pages/`: Page components
 - `tsconfig.json`: Strict TypeScript settings
 - `.github/workflows/typescript-check.yml`: Installation, type checking, linting, and build checks
 
-This repository is a starter template, not a finished application. Routing and automated application tests are not included yet.
+## Routing
+
+- `/`: Home page
+- `/example`: Example page
+- Unknown paths: 404 page
+
+The application uses BrowserRouter. Configure your production host to serve `index.html` for client-side routes. For a subdirectory deployment, set Vite's base path; on hosts without SPA rewrites (such as GitHub Pages), consider HashRouter instead.
+
+This repository is a starter template, not a finished application. Automated application tests are not included yet.

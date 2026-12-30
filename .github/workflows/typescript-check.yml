@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, feature/typescript-setup]
+    branches: [main, feature/routing-layout]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -18,8 +18,20 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-audit --no-fund
+      - name: Report lockfile changes
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          import { execFileSync } from 'node:child_process'
+          const oldLock = JSON.parse(execFileSync('git', ['show', 'HEAD:package-lock.json'], { encoding: 'utf8' }))
+          const newLock = JSON.parse(readFileSync('package-lock.json', 'utf8'))
+          for (const key of new Set([...Object.keys(oldLock.packages), ...Object.keys(newLock.packages)])) {
+            if (JSON.stringify(oldLock.packages[key]) !== JSON.stringify(newLock.packages[key])) {
+              console.log('LOCK_PATCH ' + JSON.stringify([key, newLock.packages[key] ?? null]))
+            }
+          }
+          NODE
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build

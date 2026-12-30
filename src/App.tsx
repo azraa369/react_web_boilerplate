@@ -1,4 +1,4 @@
-import Navbar from "./components/navbar.jsx"; // 1. Adım: Navbar'ı çağırıyoruz
+import Navbar from "./components/Navbar";
 
 function App() {
   return (

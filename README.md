@@ -1,16 +1,37 @@
-# React + Vite
+# React Web Boilerplate
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimal frontend starter built with React, TypeScript, Vite, and Tailwind CSS v4.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 24 (also used in CI)
+- npm
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm ci
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run typecheck` | Check TypeScript types without emitting files |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Check types and create the production build |
+| `npm run preview` | Preview the production build |
+
+## Structure
+
+- `src/main.tsx`: Application entry point
+- `src/App.tsx`: Main application component
+- `src/components/`: Reusable UI components
+- `src/hooks/`: Custom React hooks
+- `src/pages/`: Page components
+- `tsconfig.json`: Strict TypeScript settings
+- `.github/workflows/typescript-check.yml`: Installation, type checking, linting, and build checks
+
+This repository is a starter template, not a finished application. Routing and automated application tests are not included yet.

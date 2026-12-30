@@ -18,7 +18,7 @@ describe('application routing', () => {
 
     expect(screen.getByRole('heading', { name: 'React Web Boilerplate' })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Ana menü' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Ana sayfa', exact: true })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Ana sayfa' })).toHaveAttribute('aria-current', 'page')
   })
 
   it('navigates to the example page and updates the active menu link', async () => {
@@ -28,8 +28,8 @@ describe('application routing', () => {
     await user.click(screen.getByRole('link', { name: 'Örnek sayfayı aç' }))
 
     expect(await screen.findByRole('heading', { name: 'Örnek sayfa' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Örnek sayfa', exact: true })).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByRole('link', { name: 'Ana sayfa', exact: true })).not.toHaveAttribute('aria-current')
+    expect(screen.getByRole('link', { name: 'Örnek sayfa' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Ana sayfa' })).not.toHaveAttribute('aria-current')
   })
 
   it('shows a 404 page for an unknown route and returns home', async () => {
